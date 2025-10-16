@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concesionario Coronas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a2e1a 0%, #0d3d20 100%);
+            color: #fff;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px;
+            background: rgba(0, 255, 136, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            color: #00ff88;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            color: #00ff88;
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+            border-bottom: 3px solid #00ff88;
+            padding-bottom: 15px;
+        }
+
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 40px;
+            padding: 20px;
+        }
+
+        .vehicle-card {
+            background: linear-gradient(145deg, #1a4d2e 0%, #27623f 100%);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0, 255, 136, 0.4);
+            border-color: #00ff88;
+        }
+
+        .vehicle-name {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .vehicle-price {
+            font-size: 2em;
+            color: #00ff88;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .vehicle-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #1a3d2e, #2d5a44);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid rgba(0, 255, 136, 0.4);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .vehicle-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .specs-table {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .specs-table tr {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .specs-table td {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            border-right: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .specs-table td:last-child {
+            border-right: none;
+        }
+
+        .specs-table tr:first-child td {
+            background: linear-gradient(135deg, #1a4d2e, #2d7a4d);
+            color: #fff;
+            font-size: 0.9em;
+            padding: 10px;
+        }
+
+        .specs-table tr:last-child td {
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+            font-size: 1.3em;
+            padding: 18px;
+        }
+
+        .icon {
+            margin-right: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .vehicle-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .section-title {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>👑 CONCESIONARIO CORONAS 👑</h1>
+        <p style="font-size: 1.3em; color: #ffd700;">Vehículos de lujo y exclusividad</p>
+    </div>
+
+    <!-- SECCIÓN DEPORTIVOS -->
+    <div class="section">
+        <h2 class="section-title">🚗 DEPORTIVOS 🚗</h2>
+        <div class="vehicle-grid">
+            
+            <div class="vehicle-card">
+                <div class="vehicle-name">GHOST WIDEL</div>
+                <div class="vehicle-price">200.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/qqYQPYO.jpg" alt="GHOST WIDEL">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">SPQR S2</div>
+                <div class="vehicle-price">400.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/VUAatby.jpg" alt="SPQR S2">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">VAMPIRE II</div>
+                <div class="vehicle-price">400.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/FqCmlRm.jpg" alt="VAMPIRE II">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">IMPRESORA SUAKA</div>
+                <div class="vehicle-price">350.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/nEAKgEg.jpg" alt="IMPRESORA SUAKA">
+                </div>
+                
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">LOVE ELEGY</div>
+                <div class="vehicle-price">350.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/nwO09Vh.jpg" alt="LOVE ELEGY">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SECCIÓN MOTOCICLETAS -->
+    <div class="section">
+        <h2 class="section-title">🏍️ Motocicletas 🏍️</h2>
+        <div class="vehicle-grid">
+            
+            <div class="vehicle-card">
+                <div class="vehicle-name">SHOTARO</div>
+                <div class="vehicle-price">100.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/XazOxOb.jpg" alt="SHOTARO">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">CONCEPT 2334</div>
+                <div class="vehicle-price">300.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/AWMvYav.jpg" alt="CONCEPT 2334O">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">CYBER BIKE</div>
+                <div class="vehicle-price">600.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/YwJZS3n.jpg" alt="CYBER BIKE">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">STRIKE MONSTER</div>
+                <div class="vehicle-price">250.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/Mg9AIKZ.jpg" alt="STRIKE MONSTER">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SECCIÓN SEDAN -->
+    <div class="section">
+        <h2 class="section-title">🚘 Sedán 🚘</h2>
+        <div class="vehicle-grid">
+            
+            <div class="vehicle-card">
+                <div class="vehicle-name">PLOWNIR SUAR</div>
+                <div class="vehicle-price">200.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/OJzb97e.jpg" alt="PLOWNIR SUAR">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">ZINSTEN PREMIUM</div>
+                <div class="vehicle-price">300.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/Zbefksk.jpg" alt="ZINSTEN PREMIUM">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SECCIÓN ESPECIALES -->
+    <div class="section">
+        <h2 class="section-title">⭐ Especiales ⭐</h2>
+        <div class="vehicle-grid">
+            
+            <div class="vehicle-card">
+                <div class="vehicle-name">RUINER 3</div>
+                <div class="vehicle-price">100.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/EzT58Iv.jpg" alt="RUINER 3">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">KART CARRERAS</div>
+                <div class="vehicle-price">450.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/YObj9eq.jpg" alt="KART CARRERAS">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">PHANTOM HUNTERS</div>
+                <div class="vehicle-price">200.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/VYF4eix.jpg" alt="PHANTOM HUNTERS">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">BOLIDO RACING</div>
+                <div class="vehicle-price">200.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/UR6SybI.jpg" alt="BOLIDO RACING">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SECCIÓN BICICLETAS -->
+    <div class="section">
+        <h2 class="section-title">🚴 Bicicletas 🚴</h2>
+        <div class="vehicle-grid">
+            
+            <div class="vehicle-card">
+                <div class="vehicle-name">BMX</div>
+                <div class="vehicle-price">20.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/EflILwC.jpg" alt="BMX">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">BMX DOBLE</div>
+                <div class="vehicle-price">200.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/qn62qGK.jpg" alt="BMX DOBLE">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">BICI ELÉCTRICA</div>
+                <div class="vehicle-price">200.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/TogakjG.jpg" alt="BOLIDO RACING">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SECCIÓN TEMPORAL -->
+    <div class="section">
+        <h2 class="section-title">⏱️ Temporal ⏱️</h2>
+        <div class="vehicle-grid">
+            
+            <div class="vehicle-card">
+                <div class="vehicle-name">SPQS S5</div>
+                <div class="vehicle-price">750.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/XppXm5g.jpg" alt="SPQS S5">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SECCIÓN CLÁSICOS -->
+    <div class="section">
+        <h2 class="section-title">🎩 Clásicos 🎩</h2>
+        <div class="vehicle-grid">
+            
+            <div class="vehicle-card">
+                <div class="vehicle-name">VOLKA FUGA</div>
+                <div class="vehicle-price">100.000👑</div>
+                <div class="vehicle-image">
+                 <img src="https://i.imgur.com/IBUiI1q.jpg" alt="VOLKA FUGA">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">HUSLAR 4</div>
+                <div class="vehicle-price">200.000👑</div>
+                 <div class="vehicle-image">
+                 <img src="https://i.imgur.com/K6lyien.jpg" alt="HUSLAR 4">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SECCIÓN DRIFT -->
+    <div class="section">
+        <h2 class="section-title">💨 Drift 💨</h2>
+        <div class="vehicle-grid">
+            
+            <div class="vehicle-card">
+                <div class="vehicle-name">NIKAMI OLIVIA</div>
+                <div class="vehicle-price">350.000👑</div>
+                 <div class="vehicle-image">
+                 <img src="https://i.imgur.com/zcYS5EQ.jpg" alt="NIKAMI OLIVIA">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">TATAMI MONTES</div>
+                <div class="vehicle-price">250.000👑</div>
+                 <div class="vehicle-image">
+                 <img src="https://i.imgur.com/C6yd2mz.jpg" alt="TATAMI MONTES">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SECCIÓN OFF ROAD -->
+    <div class="section">
+        <h2 class="section-title">🏔️ Off Road 🏔️</h2>
+        <div class="vehicle-grid">
+            
+            <div class="vehicle-card">
+                <div class="vehicle-name">MEISTER OFF ROAD</div>
+                <div class="vehicle-price">200.000👑</div>
+                 <div class="vehicle-image">
+                 <img src="https://i.imgur.com/cBbbHyq.jpg" alt="MEISTER OFF ROAD">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">OWLE MONSTER</div>
+                <div class="vehicle-price">250.000👑</div>
+                 <div class="vehicle-image">
+                 <img src="https://i.imgur.com/QVbfiJh.jpg" alt="OWLE MONSTER">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">JERA CAMPER</div>
+                <div class="vehicle-price">300.000👑</div>
+                 <div class="vehicle-image">
+                 <img src="https://i.imgur.com/Jhu1sdm.jpg" alt="JERA CAMPER">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">BLAZER 3</div>
+                <div class="vehicle-price">20.000👑</div>
+                 <div class="vehicle-image">
+                 <img src="https://i.imgur.com/XhaqSvL.jpg" alt="BLAZER 3">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="vehicle-card">
+                <div class="vehicle-name">T-REX 2017</div>
+                <div class="vehicle-price">600.000👑</div>
+                 <div class="vehicle-image">
+                 <img src="https://i.imgur.com/7xucffg.jpg" alt="T-REX 2017">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="vehicle-card">
+                <div class="vehicle-name">BÒLIDO 4X4</div>
+                <div class="vehicle-price">250.000👑</div>
+                 <div class="vehicle-image">
+                 <img src="https://i.imgur.com/9LZK2Bf.jpg" alt="BÒLIDO 4X4">
+                </div>
+                <table class="specs-table">
+                    <tr>
+                        <td><span class="icon">🔧</span> FULL TUNING</td>
+                        <td><span class="icon">⚡</span> RENDIMIENTO</td>
+                        <td><span class="icon">🎨</span> ESTÉTICA</td>
+                    </tr>
+                    <tr>
+                        <td>-</td>
+                        <td>20.000€</td>
+                        <td>10.000€</td>
+                    </tr>
+                </table>
+            </div>
